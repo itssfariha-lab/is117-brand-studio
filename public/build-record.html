@@ -1,1 +1,69 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VOID Build A/B record</title><link rel="stylesheet" href="build-shop.css"></head><body><main><h1>VOID — Build A/B</h1><p>December 3, 2026 · Review 3</p><p><a href="build-a.html">Version A</a> · <a href="build-b.html">Version B</a> · <a href="https://github.com/itssfariha-lab/is117-brand-studio">Repository</a> · <a href="https://github.com/itssfariha-lab/is117-brand-studio/blob/main/docs/PLAN_TSHIRT_REVIEW2.md">Prior plan</a></p><h2>Setup and design</h2><p>Both versions reuse original VOID logo, shirt art, brand promise, styling tips, shared CSS and JavaScript. A emphasizes art; B puts checkout on the left on desktop. Demo price $25, sizes S–XL, quantity 1–10. No real payment, shipping or tax. Run npm ci and npm run dev locally, then open /build-a.html or /build-b.html. Publish public/ using the existing GitHub Actions Pages workflow. Live URLs require verification.</p><h2>Check record</h2><p>Expected test in both: choose M, quantity 2, fake name Demo Shopper; total $50.00. Try missing size and quantity 0 first; no order should be saved. Submit valid order, copy reference and total, reload same browser and locate both in history.</p><p>Actual student results: pending. Actual classmate results and hesitation: pending. No new automated suite run claimed.</p><h2>Feedback and decision</h2><p><a href="https://github.com/itssfariha-lab/is117-brand-studio/issues/1">#1</a>: preserve original storefront and brand assets; new checkout versions separate from prior temporary bag. <a href="https://github.com/itssfariha-lab/is117-brand-studio/issues/4">#4</a>: accept persistence check for this browser-based checkpoint; SQLite/server restart work deferred, not implemented or verified. Browser localStorage meets the current Pages reload task but does not replace SQLite for the earlier backend plan. #4 is AI-assisted feedback, not a classmate review. Retry requested; leave issues open until confirmed. Contact Professor Williams if waiting.</p><p>Provisional choice B because checkout is more prominent on desktop; final decision after actual tests and classmate feedback. ChatGPT implemented the new layouts and checkout using existing student branding and plan. Student must verify functionality and explain final choice.</p></main></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VOID Build A/B record</title>
+    <link rel="stylesheet" href="build-shop.css" />
+  </head>
+  <body>
+    <main>
+      <h1>VOID — Build A/B</h1>
+      <p>December 3, 2026 · Review 3</p>
+      <p>
+        <a href="build-a.html">Version A</a> ·
+        <a href="build-b.html">Version B</a> ·
+        <a href="https://github.com/itssfariha-lab/is117-brand-studio"
+          >Repository</a
+        >
+        ·
+        <a
+          href="https://github.com/itssfariha-lab/is117-brand-studio/blob/main/docs/PLAN_TSHIRT_REVIEW2.md"
+          >Prior plan</a
+        >
+      </p>
+      <h2>Setup and design</h2>
+      <p>
+        Both versions reuse original VOID logo, shirt art, brand promise,
+        styling tips, shared CSS and JavaScript. A emphasizes art; B puts
+        checkout on the left on desktop. Demo price $25, sizes S–XL, quantity
+        1–10. No real payment, shipping or tax. Run npm ci and npm run dev
+        locally, then open /build-a.html or /build-b.html. Publish public/ using
+        the existing GitHub Actions Pages workflow. Live URLs require
+        verification.
+      </p>
+      <h2>Check record</h2>
+      <p>
+        Expected test in both: choose M, quantity 2, fake name Demo Shopper;
+        total $50.00. Try missing size and quantity 0 first; no order should be
+        saved. Submit valid order, copy reference and total, reload same browser
+        and locate both in history.
+      </p>
+      <p>
+        Actual student results: pending. Actual classmate results and
+        hesitation: pending. No new automated suite run claimed.
+      </p>
+      <h2>Feedback and decision</h2>
+      <p>
+        <a href="https://github.com/itssfariha-lab/is117-brand-studio/issues/1"
+          >#1</a
+        >: preserve original storefront and brand assets; new checkout versions
+        separate from prior temporary bag.
+        <a href="https://github.com/itssfariha-lab/is117-brand-studio/issues/4"
+          >#4</a
+        >: accept persistence check for this browser-based checkpoint;
+        SQLite/server restart work deferred, not implemented or verified.
+        Browser localStorage meets the current Pages reload task but does not
+        replace SQLite for the earlier backend plan. #4 is AI-assisted feedback,
+        not a classmate review. Retry requested; leave issues open until
+        confirmed. Contact Professor Williams if waiting.
+      </p>
+      <p>
+        Provisional choice B because checkout is more prominent on desktop;
+        final decision after actual tests and classmate feedback. ChatGPT
+        implemented the new layouts and checkout using existing student branding
+        and plan. Student must verify functionality and explain final choice.
+      </p>
+    </main>
+  </body>
+</html>

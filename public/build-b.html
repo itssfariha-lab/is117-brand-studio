@@ -1,2 +1,86 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VOID | Version B</title><link rel="stylesheet" href="build-shop.css"><script src="build-shop.js" defer></script></head><body class="b" data-version="B"><header><a href="index.html"><img src="assets/void-logo.svg" alt="VOID"></a><nav><a href="build-a.html">Version A</a><a href="build-b.html">Version B</a><a href="#orders">Order history</a><a href="build-record.html">Build record</a></nav></header><main><p class="note">VERSION B / CLASSROOM DEMO — NO PAYMENT</p><section class="shop"><div class="art"><img src="assets/white-shirt.svg" alt="Plain white T-shirt"><h2>Your body. Your canvas.</h2><p>VOID transforms an ordinary white T-shirt into a canvas for personal expression.</p><p>Style it your way: pair with a dark layer or wide trousers.</p></div><div class="purchase"><h1>White T-shirt</h1><p>$25.00 per shirt · Demo price · No shipping or tax charged</p><form id="order-form" novalidate><h2>Demo checkout</h2><label>Size<select name="size" required><option value="">Choose size</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><label>Quantity<input name="quantity" type="number" min="1" max="10" step="1" value="1" required></label><label>Fake customer name<input name="customer" required autocomplete="off" placeholder="Demo Shopper"></label><p>Use fake information only. Name is not saved. No real order or payment.</p><p aria-live="polite">Review total: <strong id="total"></strong></p><button type="submit">Place demo order</button><p id="status" role="status"></p></form></div></section><section id="orders" class="panel"><h2>Order history</h2><p>Saved in this browser across both versions. Reload to find your reference and total.</p><ul id="history"></ul></section></main><footer>VOID / wearable art · <a href="https://github.com/itssfariha-lab/is117-brand-studio">Repository</a></footer></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VOID | Version B</title>
+    <link rel="stylesheet" href="build-shop.css" />
+    <script src="build-shop.js" defer></script>
+  </head>
+  <body class="b" data-version="B">
+    <header>
+      <a href="index.html"><img src="assets/void-logo.svg" alt="VOID" /></a>
+      <nav>
+        <a href="build-a.html">Version A</a><a href="build-b.html">Version B</a
+        ><a href="#orders">Order history</a
+        ><a href="build-record.html">Build record</a>
+      </nav>
+    </header>
+    <main>
+      <p class="note">VERSION B / CLASSROOM DEMO — NO PAYMENT</p>
+      <section class="shop">
+        <div class="art">
+          <img src="assets/white-shirt.svg" alt="Plain white T-shirt" />
+          <h2>Your body. Your canvas.</h2>
+          <p>
+            VOID transforms an ordinary white T-shirt into a canvas for personal
+            expression.
+          </p>
+          <p>Style it your way: pair with a dark layer or wide trousers.</p>
+        </div>
+        <div class="purchase">
+          <h1>White T-shirt</h1>
+          <p>$25.00 per shirt · Demo price · No shipping or tax charged</p>
+          <form id="order-form" novalidate>
+            <h2>Demo checkout</h2>
+            <label
+              >Size<select name="size" required>
+                <option value="">Choose size</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+              </select></label
+            ><label
+              >Quantity<input
+                name="quantity"
+                type="number"
+                min="1"
+                max="10"
+                step="1"
+                value="1"
+                required /></label
+            ><label
+              >Fake customer name<input
+                name="customer"
+                required
+                autocomplete="off"
+                placeholder="Demo Shopper"
+            /></label>
+            <p>
+              Use fake information only. Name is not saved. No real order or
+              payment.
+            </p>
+            <p aria-live="polite">Review total: <strong id="total"></strong></p>
+            <button type="submit">Place demo order</button>
+            <p id="status" role="status"></p>
+          </form>
+        </div>
+      </section>
+      <section id="orders" class="panel">
+        <h2>Order history</h2>
+        <p>
+          Saved in this browser across both versions. Reload to find your
+          reference and total.
+        </p>
+        <ul id="history"></ul>
+      </section>
+    </main>
+    <footer>
+      VOID / wearable art ·
+      <a href="https://github.com/itssfariha-lab/is117-brand-studio"
+        >Repository</a
+      >
+    </footer>
+  </body>
+</html>
