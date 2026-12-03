@@ -5,8 +5,7 @@
 body {
   margin: 0;
   background:
-    radial-gradient(ellipse at 85% 15%, #351454 0%, transparent 45%),
-    #0b0810;
+    radial-gradient(ellipse at 85% 15%, #351454 0%, transparent 45%), #0b0810;
   color: #f5f1eb;
   font:
     16px/1.6 Arial,
