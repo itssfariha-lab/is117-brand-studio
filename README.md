@@ -86,4 +86,4 @@ If Settings is missing or shows a 404, sign into the owning GitHub account in th
 
 ## Review 3 — Build A/B (December 3)
 
-New separate demo checkout versions: [A](public/build-a.html), [B](public/build-b.html), [Build record](public/build-record.html). Intended Pages record: https://itssfariha-lab.github.io/is117-brand-studio/build-record.html. Original storefront remains unchanged. Browser storage supports the current reload task; SQLite backend remains deferred. Student and peer tests pending.
+New separate demo checkout versions: [A](public/build-a.html), [B](public/build-b.html), [Build record](public/build-record.html). Intended Pages record: https://itssfariha-lab.github.io/is117-brand-studio/build-record.html. Original storefront remains unchanged. Browser storage supports the current reload task; SQLite backend remains deferred. Student reports both live pages load, size and quantity work, two shirts total $50.00, missing size and zero quantity are rejected, and demo orders survive reload. Student prefers B. Order reference numbers and independent peer feedback remain pending. Existing automated checks and Pages deployment passed.
