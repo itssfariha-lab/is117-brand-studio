@@ -119,6 +119,11 @@ select {
   border: 1px solid #a45be5;
 }
 
+nav a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -163,11 +168,6 @@ select:focus-visible {
   letter-spacing: 0.16em;
   font-size: 12px;
   font-weight: 700;
-}
-
-nav a {
-  font-weight: 700;
-  text-decoration: none;
 }
 
 .art::before {
