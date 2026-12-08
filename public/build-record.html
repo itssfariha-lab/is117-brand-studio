@@ -68,6 +68,46 @@
         feedback is still pending. ChatGPT implemented the new layouts and
         checkout using existing student branding and plan.
       </p>
+      <section id="improve" class="panel">
+        <h2>Improve — Review 4 (December 7, 2026)</h2>
+        <p>
+          <a href="build-a.html">Version A</a> ·
+          <a href="build-b.html">Version B</a> ·
+          <a href="https://github.com/itssfariha-lab/is117-brand-studio">Repository</a> ·
+          <a href="https://github.com/itssfariha-lab/is117-brand-studio/issues/5">Peer feedback #5</a>
+        </p>
+        <p>
+          Launch choice: B, because checkout is more prominent. Omari prefers
+          A for the artwork and reported that saved orders survived refreshing.
+          His main obstacle was the logo sending him to the original storefront
+          with no obvious way back.
+        </p>
+        <p>
+          Fix: the logo now links to its own A or B storefront rather than the
+          original index. See
+          <a href="https://github.com/itssfariha-lab/is117-brand-studio/commit/4651827070407c17bb68ca771637fb265c36f806">A fix</a>
+          and
+          <a href="https://github.com/itssfariha-lab/is117-brand-studio/commit/1dd1f8849daa85b23263a22f39de24f60cfde2e8">B fix</a>.
+          Mixed-size carts, unsaved cart persistence and removal controls are
+          deferred because this checkpoint uses a single-size demo order form.
+          SQLite remains deferred as described above.
+        </p>
+        <p>
+          AI-assisted source check: both logo targets are now the matching
+          storefront files. Checkout logic is unchanged. Prior student checks
+          reported $50 for two shirts and saved history after reload.
+          New live deployment, phone checks and matching reference and total
+          after the fix are not independently verified.
+        </p>
+        <p>
+          <a href="https://github.com/itssfariha-lab/is117-brand-studio/issues/5#issuecomment-7504721270">Retry requested from Omari</a>:
+          explain the offer, click the logo, switch versions, select M and
+          quantity 2, enter a fake name, place a demo order, reload and compare
+          the reference and $50.00 total. Check phone layout and navigation.
+          Retry pending; issue remains open. Contact Professor Williams while
+          waiting.
+        </p>
+      </section>
     </main>
   </body>
 </html>
