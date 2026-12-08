@@ -28,7 +28,12 @@ const products = [
   },
 ];
 const sizes = ["S", "M", "L", "XL"];
+const shipping = {
+  standard: { label: "Standard demo delivery", price: 500 },
+  express: { label: "Express demo delivery", price: 1000 },
+};
 const bagKey = "void-studio-bag-v1";
+const ordersKey = "void-studio-orders-v1";
 const legacyKey = "void-demo-orders-v1";
 const findProduct = (id) => products.find((product) => product.id === id);
 const photo = (id) => "assets/void-" + id + ".jpg";
@@ -51,6 +56,7 @@ let bag = readList(bagKey).filter(
     item.quantity > 0 &&
     item.quantity <= 10,
 );
+let checkout = null;
 let opener;
 
 function readList(key) {
@@ -81,7 +87,7 @@ function updateBag() {
 
 function renderHistory() {
   history.replaceChildren();
-  const records = readList(legacyKey);
+  const records = [...readList(ordersKey), ...readList(legacyKey)];
   for (const order of records) {
     if (
       !order ||
@@ -146,34 +152,16 @@ function subtotal() {
   );
 }
 
-function checkoutUrl(items, config) {
-  if (
-    !config ||
-    !items.length ||
-    !/^[a-z0-9][a-z0-9-]*\.myshopify\.com$/.test(config.domain)
-  )
-    return null;
-  const quantities = new Map();
-  for (const item of items) {
-    const variant = config.variants?.[item.id]?.[item.size];
-    if (typeof variant !== "string" || !/^[1-9][0-9]*$/.test(variant))
-      return null;
-    quantities.set(variant, (quantities.get(variant) || 0) + item.quantity);
-  }
-  const lines = Array.from(quantities, ([id, quantity]) => id + ":" + quantity);
-  const path = config.supportsBuyPermalinks ? "/buy/" : "/cart/";
-  return "https://" + config.domain + path + lines.join(",");
-}
-
-function summary() {
-  return `<dl class="summary"><div><dt>Estimated subtotal</dt><dd>${money(subtotal())}</dd></div></dl>`;
+function summary(method) {
+  const delivery = method ? shipping[method].price : 0;
+  return `<dl class="summary">
+    <div><dt>Subtotal</dt><dd>${money(subtotal())}</dd></div>
+    <div><dt>Shipping</dt><dd>${method ? money(delivery) : "At checkout"}</dd></div>
+    <div><dt>${method ? "Demo total" : "Estimated total"}</dt><dd>${money(subtotal() + delivery)}</dd></div>
+  </dl>`;
 }
 
 function renderBag(focus = true) {
-  const url = checkoutUrl(bag, window.voidCheckout);
-  const checkoutAction = url
-    ? `<p>Shipping and tax are calculated in Shopify Checkout.</p><a class="button" href="${url}">Continue to checkout</a>`
-    : '<p>Online ordering is coming soon. Checkout opens when the store launches.</p><button type="button" class="button" disabled>Checkout unavailable</button>';
   const rows = bag
     .map((item, index) => {
       const product = findProduct(item.id);
@@ -194,9 +182,94 @@ function renderBag(focus = true) {
   openPanel(
     "Your bag",
     bag.length
-      ? `<div>${rows}</div>${summary()}${checkoutAction}<button class="text-button" type="button" data-action="close">Keep shopping</button>`
+      ? `<div>${rows}</div>${summary()}<button type="button" class="button" data-action="shipping">Continue to checkout</button><button class="text-button" type="button" data-action="close">Keep shopping</button>`
       : '<p>Your bag is empty.</p><button class="button" type="button" data-action="close">Keep shopping</button>',
     focus,
+  );
+}
+
+function renderShipping() {
+  openPanel(
+    "Delivery details",
+    `<p class="eyebrow">Step 1 of 2 · Demo checkout</p>
+    <p>Use fictional details or fill in the sample address. Contact and address information stay on this screen and are never saved or sent.</p>
+    <button type="button" class="text-button" data-action="sample">Use sample details</button>
+    <form data-form="delivery" autocomplete="off">
+      <label>Full name<input name="name" required maxlength="100"></label>
+      <label>Email<input name="email" type="email" required maxlength="150"></label>
+      <label>Street address<input name="address" required maxlength="150"></label>
+      <div class="row"><label>City<input name="city" required maxlength="100"></label><label>State<input name="region" required maxlength="100"></label></div>
+      <label>ZIP code<input name="postal" inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" title="Enter a five-digit US ZIP code" required></label>
+      <fieldset><legend>Delivery method</legend>
+        ${Object.entries(shipping)
+          .map(
+            ([key, method]) =>
+              `<label><input type="radio" name="method" value="${key}" required> ${method.label} · ${money(method.price)}</label>`,
+          )
+          .join("")}
+      </fieldset>
+      <div data-summary></div>
+      <button type="submit" class="button">Review order</button>
+    </form>
+    <button type="button" class="text-button" data-action="bag">Back to bag</button>`,
+  );
+  const form = panel.querySelector("form");
+  const fields = checkout || { method: "standard" };
+  for (const [key, value] of Object.entries(fields))
+    form.elements.namedItem(key).value = value;
+  form.querySelector("[data-summary]").innerHTML = summary(
+    form.elements.method.value,
+  );
+}
+
+function renderReview() {
+  const items = bag
+    .map(
+      (item) =>
+        `<li>${findProduct(item.id).name} · Size ${item.size} × ${item.quantity}</li>`,
+    )
+    .join("");
+  openPanel(
+    "Review your order",
+    `<p class="eyebrow">Step 2 of 2 · Demo checkout</p>
+    <ul>${items}</ul>
+    <div><strong>Delivery</strong><p data-address></p><p data-email></p><p>${shipping[checkout.method].label}</p></div>
+    <div><strong>Payment</strong><p>Simulated payment. No card details are needed and no payment will be taken.</p></div>
+    ${summary(checkout.method)}
+    <button type="button" class="button" data-action="order">Place demo order</button>
+    <p data-error role="alert"></p>
+    <button type="button" class="text-button" data-action="shipping">Edit delivery details</button>`,
+  );
+  panel.querySelector("[data-address]").textContent = [
+    checkout.name,
+    checkout.address,
+    checkout.city,
+    checkout.region,
+    checkout.postal,
+  ].join(", ");
+  panel.querySelector("[data-email]").textContent = checkout.email;
+}
+
+function placeOrder() {
+  if (!bag.length || !checkout) return;
+  const record = {
+    reference: "VOID-" + crypto.randomUUID().slice(0, 8).toUpperCase(),
+    total: subtotal() + shipping[checkout.method].price,
+  };
+  if (!save(ordersKey, [record, ...readList(ordersKey)])) {
+    panel.querySelector("[data-error]").textContent =
+      "Browser storage is unavailable. Your demo order wasn’t placed.";
+    return;
+  }
+  bag = [];
+  checkout = null;
+  updateBag();
+  renderHistory();
+  openPanel(
+    "Demo order confirmed",
+    `<p>Your reference is <strong>${record.reference}</strong>.</p>
+    <p>Demo total: <strong>${money(record.total)}</strong>. No payment was taken and no shipment will be made.</p>
+    <button type="button" class="button" data-action="close">Continue shopping</button>`,
   );
 }
 
@@ -236,6 +309,7 @@ document
   .querySelector("#close-dialog")
   .addEventListener("click", () => dialog.close());
 dialog.addEventListener("close", () => {
+  checkout = null;
   if (opener?.isConnected) opener.focus();
 });
 
@@ -243,21 +317,46 @@ panel.addEventListener("submit", (event) => {
   event.preventDefault();
   const form = event.target;
   const values = Object.fromEntries(new FormData(form));
-  const quantity = Number(values.quantity);
-  const existing = bag.find(
-    (item) => item.id === form.dataset.id && item.size === values.size,
-  );
-  if ((existing?.quantity || 0) + quantity > 10) {
-    form.querySelector("[data-error]").textContent =
-      "Choose up to 10 of each shirt and size.";
-    return;
+  if (form.dataset.form === "product") {
+    const quantity = Number(values.quantity);
+    const existing = bag.find(
+      (item) => item.id === form.dataset.id && item.size === values.size,
+    );
+    if ((existing?.quantity || 0) + quantity > 10) {
+      form.querySelector("[data-error]").textContent =
+        "Choose up to 10 of each shirt and size.";
+      return;
+    }
+    if (existing) existing.quantity += quantity;
+    else bag.push({ id: form.dataset.id, size: values.size, quantity });
+    updateBag();
+    renderBag();
+  } else {
+    for (const field of [
+      "name",
+      "email",
+      "address",
+      "city",
+      "region",
+      "postal",
+    ]) {
+      values[field] = values[field].trim();
+      if (!values[field]) {
+        const input = form.elements.namedItem(field);
+        input.setCustomValidity("Enter a fictional value for this field.");
+        input.reportValidity();
+        return;
+      }
+    }
+    checkout = values;
+    renderReview();
   }
-  if (existing) existing.quantity += quantity;
-  else bag.push({ id: form.dataset.id, size: values.size, quantity });
-  updateBag();
-  renderBag();
 });
 
+panel.addEventListener("input", (event) => {
+  if (event.target instanceof HTMLInputElement)
+    event.target.setCustomValidity("");
+});
 panel.addEventListener("change", (event) => {
   const control = event.target;
   if (control.matches("[data-quantity]")) {
@@ -267,6 +366,8 @@ panel.addEventListener("change", (event) => {
     renderBag(false);
     panel.querySelectorAll("[data-quantity]")[index].focus();
   }
+  if (control.name === "method")
+    panel.querySelector("[data-summary]").innerHTML = summary(control.value);
 });
 
 panel.addEventListener("click", (event) => {
@@ -277,5 +378,37 @@ panel.addEventListener("click", (event) => {
     updateBag();
     renderBag();
   }
-  if (button.dataset.action === "close") dialog.close();
+  switch (button.dataset.action) {
+    case "bag":
+      renderBag();
+      break;
+    case "shipping":
+      renderShipping();
+      break;
+    case "order":
+      placeOrder();
+      break;
+    case "close":
+      dialog.close();
+      break;
+    case "sample": {
+      const form = panel.querySelector("form");
+      const sample = {
+        name: "Demo Shopper",
+        email: "shopper@example.com",
+        address: "100 Example Avenue",
+        city: "Newark",
+        region: "NJ",
+        postal: "07102",
+      };
+      for (const [key, value] of Object.entries(sample)) {
+        const input = form.elements.namedItem(key);
+        input.value = value;
+        input.setCustomValidity("");
+      }
+      break;
+    }
+    default:
+      break;
+  }
 });
