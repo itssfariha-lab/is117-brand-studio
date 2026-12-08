@@ -3,87 +3,122 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>VOID | Version A</title>
-    <link rel="stylesheet" href="build-shop.css" />
-    <script src="build-shop.js" defer></script>
+    <meta
+      name="description"
+      content="Explore the VOID Studio tee collection, an independent streetwear storefront concept."
+    />
+    <title>VOID Studio | The Studio Edit</title>
+    <link rel="stylesheet" href="void-store.css" />
+    <script src="void-checkout.js" defer></script>
+    <script src="void-store.js" defer></script>
   </head>
-  <body class="a" data-version="A">
-    <header>
-      <a href="build-a.html"><img src="assets/void-logo.svg" alt="VOID" /></a>
-      <nav>
-        <a href="build-a.html">Version A</a><a href="build-b.html">Version B</a
-        ><a href="#orders">Order history</a
-        ><a href="build-record.html">Build record</a>
+  <body>
+    <a class="skip" href="#collection">Skip to collection</a>
+    <p class="announcement">
+      VOID STUDIO <span aria-hidden="true">/</span> THE STUDIO EDIT
+    </p>
+    <header class="site-header">
+      <nav aria-label="Store navigation">
+        <a class="nav-link" href="#collection">Shop tees</a
+        ><a class="nav-link" href="#studio">The studio</a>
       </nav>
+      <a href="build-a.html" class="logo" aria-label="VOID Studio home"
+        >VOID<span>.</span></a
+      >
+      <button id="open-bag" class="bag-toggle" type="button">
+        Bag <span id="bag-count">0</span>
+      </button>
     </header>
     <main>
-      <p class="note">VERSION A / CLASSROOM DEMO — NO PAYMENT</p>
-      <section class="shop">
-        <div class="art">
-          <div class="model-photo" aria-hidden="true"></div>
-          <p class="note">VOID / 001 — AI styling concept</p>
-          <img src="assets/white-shirt.svg" alt="Plain white T-shirt" />
-          <h2>Your body. Your canvas.</h2>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">DROP 01 / THE STUDIO EDIT</p>
+          <h1 id="hero-title">Wear it.<br /><i>Make it yours.</i></h1>
           <p>
-            VOID transforms an ordinary white T-shirt into a canvas for personal
-            expression.
+            Three everyday tees for three different moods. The rest is up to
+            you.
           </p>
-          <p>Style it your way: pair with a dark layer or wide trousers.</p>
+          <a class="button" href="#collection"
+            >Shop the collection <span aria-hidden="true">↘</span></a
+          >
         </div>
-        <div class="purchase">
-          <h1>White T-shirt</h1>
-          <p>$25.00 per shirt · Demo price · No shipping or tax charged</p>
-          <form id="order-form" novalidate>
-            <h2>Demo checkout</h2>
-            <label
-              >Size<select name="size" required>
-                <option value="">Choose size</option>
-                <option>S</option>
-                <option>M</option>
-                <option>L</option>
-                <option>XL</option>
-              </select></label
-            ><label
-              >Quantity<input
-                name="quantity"
-                type="number"
-                min="1"
-                max="10"
-                step="1"
-                value="1"
-                required /></label
-            ><label
-              >Fake customer name<input
-                name="customer"
-                type="text"
-                required
-                autocomplete="off"
-                placeholder="Demo Shopper"
-            /></label>
-            <p>
-              Use fake information only. Name is not saved. No real order or
-              payment.
-            </p>
-            <p aria-live="polite">Review total: <strong id="total"></strong></p>
-            <button type="submit">Place demo order</button>
-            <p id="status" role="status"></p>
-          </form>
+        <div class="hero-photo">
+          <img
+            src="assets/void-ink.jpg"
+            alt="Model in a washed charcoal tee against a concrete backdrop"
+            fetchpriority="high"
+            width="800"
+            height="1000"
+          />
+          <a class="hero-tag" href="#ink"
+            >01 / THE INK TEE <span aria-hidden="true">↘</span></a
+          >
         </div>
       </section>
-      <section id="orders" class="panel">
-        <h2>Order history</h2>
-        <p>
-          Saved in this browser across both versions. Reload to find your
-          reference and total.
+      <section
+        class="collection wrap"
+        id="collection"
+        aria-labelledby="collection-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE COLLECTION</p>
+            <h2 id="collection-title">The Studio Edit</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Filter collection">
+            <button type="button" data-filter="all" aria-pressed="true">
+              All tees
+            </button>
+            <button type="button" data-filter="neutral" aria-pressed="false">
+              Neutrals
+            </button>
+            <button type="button" data-filter="color" aria-pressed="false">
+              Color
+            </button>
+          </div>
+        </div>
+        <div id="products" class="products"></div>
+        <p class="image-credit">
+          AI-generated model imagery for the VOID concept collection.
         </p>
+      </section>
+      <section class="studio" id="studio" aria-labelledby="studio-title">
+        <div class="wrap studio-inner">
+          <p class="eyebrow">THE STUDIO</p>
+          <h2 id="studio-title">Your body.<br /><i>Your canvas.</i></h2>
+          <p>
+            VOID started with a plain white tee and a simple idea. The same
+            shirt can tell a different story depending on who wears it.
+          </p>
+          <a href="https://itssfariha-lab.github.io/is117-portfolio/"
+            >Visit Tasnim’s portfolio ↗</a
+          >
+        </div>
+      </section>
+      <section class="orders wrap" id="orders" aria-labelledby="orders-title">
+        <h2 id="orders-title">Past classroom orders</h2>
+        <p>References and totals are saved in this browser.</p>
         <ul id="history"></ul>
       </section>
     </main>
-    <footer>
-      VOID / wearable art ·
-      <a href="https://github.com/itssfariha-lab/is117-brand-studio"
-        >Repository</a
-      >
+    <footer class="wrap">
+      <a class="logo" href="build-a.html">VOID<span>.</span></a
+      ><a class="footer-link" href="build-b.html">Version B</a
+      ><a class="footer-link" href="build-record.html">Build record</a>
     </footer>
+    <p id="shop-status" role="status" class="sr-only"></p>
+    <dialog id="shopping" aria-labelledby="dialog-title">
+      <div class="dialog-header">
+        <h2 id="dialog-title" tabindex="-1">Your bag</h2>
+        <button
+          type="button"
+          id="close-dialog"
+          aria-label="Close shopping panel"
+        >
+          ×
+        </button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
   </body>
 </html>
